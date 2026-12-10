@@ -40,12 +40,12 @@ const strict=new Map(fs.readFileSync('rel/strict_drop.txt','utf8').trim().split(
 const SN={S:'Sensor or signal method',N:'Not a building',G:'Ground-motion focus',I:'Image-processing method',D:'Design or optimisation',A:'AI not the core method',E:'Seismic not the primary focus',B:'Benchmarking existing AI or dataset paper'};
 const confRe=/conference|proceedings|procedia|archives of the photogrammetry|web of conferences|engineering proceedings/i;
 const termTxt={'Low seismic (no term)':'Low: no seismic term','Low AI (no term)':'Low: no AI term','Low building (no term)':'Low: no building term',pass:'Pass'};
-const rows=[['Record ID','Databases','Title','Year','Journal','DOI','1 Term check (title, abstract, keywords)','2 Title rules','Hand-rating ID','3 Hand rating (Table 2)','4 SJR quartile','5 Strict re-rating','Final status','Study ID in final list']];
-const C={};const hand=[['Hand-rating ID','Record ID','Title','Year','Journal','DOI','Result (Table 2)']];let i=0;let unmatched=0;
+const rows=[['Record ID','Databases','Title','Year','Journal','DOI','1 Term check (title, abstract, keywords)','2 Title rules','First-pass rating ID','3 First-pass rating (Table 2)','4 SJR quartile','5 Strict re-rating','Final status','Study ID in final list']];
+const C={};const hand=[['First-pass rating ID','Record ID','Title','Year','Journal','DOI','Result (Table 2)']];let i=0;let unmatched=0;
 for(const r of pool){i++;const id='R'+String(i).padStart(5,'0');const t1=termTxt[r.term];let t2='',hid='',t3='',q='',t5='',fin;
  if(r.term!=='pass')fin='Excluded: low relevance (term check)';
  else{t2=L.autoLow(r)||L.autoLowAI(r);if(t2)fin='Excluded: low relevance (title rules)';else{t2='Pass';const T=trMap.get(key(r));if(!T){unmatched++;fin='?';}else{hid=T.rid;
-  if(!hhh.has(hid)){t3='Not High on all three';fin='Excluded: low or medium relevance (hand rating)';}
+  if(!hhh.has(hid)){t3='Not High on all three';fin='Excluded: low or medium relevance (first-pass rating)';}
   else{t3='High on all three';const h=hMap.get(hid);
    if(h.Q==='Q1'){q='Q1';if(strict.has(hid)){t5='Drop: '+SN[strict.get(hid)];fin='Excluded: low or medium relevance (strict re-rating)';}else{t5='Keep';fin='Full-text candidate';}}
    else if(/^Q[234]$/.test(h.Q)){q=h.Q;fin='Excluded: not Q1';}
@@ -57,4 +57,4 @@ for(const r of pool){i++;const id='R'+String(i).padStart(5,'0');const t1=termTxt
  rows.push([id,(r.dbs||[r.db]).map(d=>DBN[d]).join('; '),r.Title,r.Year,r.Journal||'',r.DOI||'',t1,t2,hid,t3,q,t5,fin,code]);}
 console.log('unmatched',unmatched,C);
 csv('02_records/all_unique_records_73287.csv',rows);
-hand.sort((a,b)=>a===hand[0]?-1:b===hand[0]?1:a[0]-b[0]);csv('03_eligibility/hand_rating_4637.csv',hand);
+hand.sort((a,b)=>a===hand[0]?-1:b===hand[0]?1:a[0]-b[0]);csv('03_eligibility/first_pass_rating_4637.csv',hand);

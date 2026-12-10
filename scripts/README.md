@@ -15,7 +15,7 @@ File paths point to the working folder, where the raw exports were kept. The raw
 ## Snowballing (`snowballing/`)
 
 1. `collect2.js`: for the 233 included articles, gets from OpenAlex the works each one cites (backward) and the works that cite it (forward), with their details. The OpenAlex API key is read from an environment variable and is not stored.
-2. `screen.js`: screening (time window, journal article, English, already found by the database search) and the automatic check, with the same rules as the database records.
+2. `screen.js`: screening (time window, journal article, English, already found by the database search) and the rule-based machine check, with the same rules as the database records.
 3. `rate.js`: SJR quartile and the first-pass title/abstract rating.
 4. `abs44.js`, `recheck.js`: abstracts for the records that passed (OpenAlex, then Scopus) and the re-check with abstracts.
 5. `ev_snow.js`: writes the tables in `05_snowballing/`.

@@ -22,9 +22,9 @@ for(const w of C){const src=w.primary_location&&w.primary_location.source||{};co
  if(why){o.Screening='Excluded: '+why;o.Status='Excluded at screening';inc('S '+why.replace(/ \(.*/,''));out.push(o);continue}
  o.Screening='Pass';const ta=(w.title||'')+' '+A;const hasA=!!A;
  const s=SEIS.test(ta),b=BLD.test(ta),a=AI.test(ta)||!hasA;o['Term check']=!s?'Low: no seismic term':!a?'Low: no AI term':!b?'Low: no building term':'Pass';
- if(o['Term check']!=='Pass'){o.Status='Excluded at automatic check';inc('A term');out.push(o);continue}
+ if(o['Term check']!=='Pass'){o.Status='Excluded at rule-based machine check';inc('A term');out.push(o);continue}
  const t2=L.autoLow({Title:w.title})||L.autoLowAI({Title:w.title,Abstract:A});o['Title rules']=t2||'Pass';
- if(t2){o.Status='Excluded at automatic check';inc('A title');out.push(o);continue}
- o.Status='To hand check';o.Abstract=A;inc('to hand');out.push(o)}
+ if(t2){o.Status='Excluded at rule-based machine check';inc('A title');out.push(o);continue}
+ o.Status='To manual check';o.Abstract=A;inc('to hand');out.push(o)}
 console.log(C.length,cnt);
 fs.writeFileSync(D+'screened.json',JSON.stringify(out));

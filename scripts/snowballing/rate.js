@@ -8,10 +8,10 @@ const F=rd('./working/author_decisions.csv').filter(r=>/Snowballing/.test(r['Fou
 const apr=new Map();S.forEach(o=>{const f=F.find(f=>(f.DOI&&nd(f.DOI)===o.DOI)||nt(f.Title)===nt(o.Title));if(f)apr.set(o['OpenAlex ID'],f.Code)});
 const cnt={};const inc=k=>cnt[k]=(cnt[k]||0)+1;
 S.forEach(o=>{const id=o['OpenAlex ID'];o['Author decision']=apr.get(id)||'';o['SJR quartile']='';o['Title/abstract check']='';o['Rated on']='';o.Note='';
- if(o.Status==='Excluded at automatic check'&&apr.has(id)){o.Note="Passed on to the hand check by the author's decision";o.Status='To hand check'}
- if(o.Status!=='To hand check'){inc(o.Status);return}
+ if(o.Status==='Excluded at rule-based machine check'&&apr.has(id)){o.Note="Passed on to the manual check by the author's decision";o.Status='To manual check'}
+ if(o.Status!=='To manual check'){inc(o.Status);return}
  const q=qOf.get(id)||'not in list';o['SJR quartile']=q==='na'||q==='SJR'?'not in list':q;o['Rated on']=o.Abstract?'Title and abstract':'Title only (no abstract in OpenAlex)';
- if(apr.has(id)){o['Title/abstract check']='Include';o.Note=o.Note||"Included by the author's decision at the hand check";o.Status='To full-text check';inc('full text (author decision)');return}
+ if(apr.has(id)){o['Title/abstract check']='Include';o.Note=o.Note||"Included by the author's decision at the manual check";o.Status='To full-text check';inc('full text (author decision)');return}
  if(o['SJR quartile']!=='Q1'){o['Title/abstract check']='Exclude: journal '+(o['SJR quartile']==='not in list'?'not in the SJR list':o['SJR quartile']);o.Status='Excluded at title/abstract check';inc('TA journal');return}
  if(HHH.has(kOf.get(id))){o['Title/abstract check']='Include: High on all three (first pass)';o.Status='To full-text check';inc('full text (first pass)');return}
  o['Title/abstract check']='Exclude: not High on all three aspects of Table 2 (first pass)';o.Status='Excluded at title/abstract check';inc('TA relevance')});
