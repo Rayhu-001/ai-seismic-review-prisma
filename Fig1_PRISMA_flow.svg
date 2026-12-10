@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1380" viewBox="0 0 880 1380" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+  </defs>
+  <rect width="880" height="1380" fill="#fff"/>
+  <!-- bands -->
+  <rect x="10" y="10" width="50" height="170" fill="#e3ebf7"/>
+  <rect x="10" y="190" width="50" height="350" fill="#fbe7d3"/>
+  <rect x="10" y="550" width="50" height="600" fill="#f7dfe7"/>
+  <rect x="10" y="1160" width="50" height="210" fill="#dff0e3"/>
+  <g font-weight="bold" font-size="16">
+    <text transform="translate(42,95) rotate(-90)" text-anchor="middle">Identification</text>
+    <text transform="translate(42,365) rotate(-90)" text-anchor="middle">Screening</text>
+    <text transform="translate(42,850) rotate(-90)" text-anchor="middle">Eligibility</text>
+    <text transform="translate(42,1265) rotate(-90)" text-anchor="middle">Included</text>
+  </g>
+
+  <!-- identification -->
+  <rect x="80" y="20" width="790" height="150" fill="#e8eef8"/>
+  <text x="475" y="60" text-anchor="middle"><tspan font-weight="bold">497,201</tspan> records identified from 7 databases</text>
+  <text x="475" y="86" text-anchor="middle">(searched 10 December 2026):</text>
+  <text x="475" y="118" text-anchor="middle">IEE (2,177), SEM (250), SCO (8,955), SPL (102,259),</text>
+  <text x="475" y="144" text-anchor="middle">SCT (374,858), SCD (2,669), WCC (6,033)</text>
+
+  <!-- screening -->
+  <line x1="150" y1="170" x2="150" y2="462" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="150" y1="315" x2="398" y2="315" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <text x="270" y="305" text-anchor="middle" font-size="13">screening</text>
+  <rect x="400" y="200" width="470" height="230" fill="#d9d9de"/>
+  <text x="415" y="228" font-weight="bold">Excluded records (n = 426,065)</text>
+  <text x="415" y="256">a) Database filters: journal article, English,</text>
+  <text x="433" y="278">subject area, and conference papers and</text>
+  <text x="433" y="300">book chapters (n = 373,109)</text>
+  <text x="415" y="334">b) Outside January 2017 – November 2026</text>
+  <text x="433" y="356">(n = 49,578)</text>
+  <text x="415" y="390">c) Duplicates removed (n = 3,378)</text>
+  <rect x="80" y="465" width="300" height="60" fill="#fde8d2"/>
+  <text x="230" y="490" text-anchor="middle"><tspan font-weight="bold">71,136</tspan> records</text>
+  <text x="230" y="513" text-anchor="middle" font-size="13">assessed for eligibility</text>
+
+  <!-- eligibility: automatic -->
+  <line x1="150" y1="525" x2="150" y2="717" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="150" y1="620" x2="398" y2="620" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <text x="270" y="610" text-anchor="middle" font-size="13">automatic check</text>
+  <text x="270" y="638" text-anchor="middle" font-size="13">by machine</text>
+  <rect x="400" y="575" width="470" height="90" fill="#d9d9de"/>
+  <text x="415" y="603" font-weight="bold">Excluded records (n = 66,596)</text>
+  <text x="415" y="629" font-size="13">Low relevance (Table 2): no seismic, AI or building term,</text>
+  <text x="415" y="649" font-size="13">or caught by title rules</text>
+
+  <!-- eligibility: title and abstract -->
+  <rect x="80" y="720" width="300" height="60" fill="#f7dfe7"/>
+  <text x="230" y="745" text-anchor="middle"><tspan font-weight="bold">4,540</tspan> records</text>
+  <text x="230" y="768" text-anchor="middle" font-size="13">screened by title and abstract</text>
+  <line x1="150" y1="780" x2="150" y2="967" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="150" y1="870" x2="398" y2="870" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <text x="270" y="860" text-anchor="middle" font-size="13">hand check by</text>
+  <text x="270" y="888" text-anchor="middle" font-size="13">title and abstract</text>
+  <rect x="400" y="825" width="470" height="90" fill="#d9d9de"/>
+  <text x="415" y="853" font-weight="bold">Excluded records (n = 4,094)</text>
+  <text x="415" y="879" font-size="13">Low or Medium relevance on at least one aspect</text>
+  <text x="415" y="899" font-size="13">of Table 2, or journal not ranked Q1 in SJR</text>
+
+  <!-- eligibility: full text -->
+  <rect x="80" y="970" width="300" height="60" fill="#f7dfe7"/>
+  <text x="230" y="995" text-anchor="middle"><tspan font-weight="bold">446</tspan> articles</text>
+  <text x="230" y="1018" text-anchor="middle" font-size="13">assessed in full text</text>
+  <line x1="150" y1="1030" x2="150" y2="1177" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="150" y1="1100" x2="398" y2="1100" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <text x="270" y="1090" text-anchor="middle" font-size="13">full-text check</text>
+  <rect x="400" y="1060" width="470" height="80" fill="#d9d9de"/>
+  <text x="415" y="1088" font-weight="bold">Excluded articles (n = 213)</text>
+  <text x="415" y="1114" font-size="13">Outside the scope of Table 2 or the exclusion criteria</text>
+
+  <!-- included -->
+  <rect x="80" y="1180" width="300" height="70" fill="#d6ecdb"/>
+  <text x="230" y="1210" text-anchor="middle"><tspan font-weight="bold">233</tspan> articles included</text>
+  <text x="230" y="1234" text-anchor="middle">from the database search</text>
+  <line x1="380" y1="1215" x2="568" y2="1215" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <text x="475" y="1205" text-anchor="middle" font-size="13">forwards-and-backwards</text>
+  <text x="475" y="1233" text-anchor="middle" font-size="13">snowballing</text>
+  <rect x="570" y="1180" width="300" height="70" fill="#e6f2d8"/>
+  <text x="720" y="1210" text-anchor="middle"><tspan font-weight="bold">32</tspan> articles included</text>
+  <text x="720" y="1234" text-anchor="middle">from snowballing (OpenAlex)</text>
+  <line x1="150" y1="1250" x2="150" y2="1297" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="720" y1="1250" x2="720" y2="1297" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="80" y="1300" width="790" height="56" fill="#d6ecdb"/>
+  <text x="475" y="1334" text-anchor="middle"><tspan font-weight="bold">265</tspan> articles included in the review</text>
+</svg>
