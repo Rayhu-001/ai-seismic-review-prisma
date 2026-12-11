@@ -44,7 +44,7 @@
   <rect x="400" y="126" width="470" height="134" fill="#d9d9de"/>
   <text x="416" y="152" font-weight="bold">Excluded records (n = 426,065)</text>
   <text x="416" y="176">a) Not a journal article, not in English, or outside</text>
-  <text x="434" y="197">the subject (engineering) (n = 373,109)</text>
+  <text x="434" y="197">the subject area of engineering (n = 373,109)</text>
   <text x="416" y="223">b) Outside January 2017 – November 2026 (n = 49,578)</text>
   <text x="416" y="247">c) Duplicates removed (n = 3,378)</text>
 
